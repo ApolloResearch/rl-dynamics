@@ -1,0 +1,10 @@
+/tmp/
+/wandb/
+.vllm_state/
+.vllm_logs/
+.pytest_cache/
+__pycache__/
+# Where the README's download snippet puts a published run.
+/toy-runs/
+# Where the README's training commands put a run.
+/runs/

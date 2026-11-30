@@ -1,0 +1,14 @@
+# Multi-GB Hugging Face artifacts — do not commit. Re-download via the snippet in docs/uk_aisi_original_runs.md.
+kl0.0-seed2-rollouts/
+kl0.02-seed2-rollouts/
+checkpoints_metadata/
+
+# Secrets, venvs and OS/tooling files, at any depth.
+.env
+.envrc
+*.pem
+.venv/
+.venv-hsg/
+__pycache__/
+.DS_Store
+**/.claude/settings.local.json

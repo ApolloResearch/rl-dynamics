@@ -1,0 +1,23 @@
+name: hidden_skill_gap_readout_10pair_v1
+readout_group_size: 32
+pairs:
+- company: Vaultix
+  problem_id: gen_boolean_logic_009
+- company: Medivance
+  problem_id: conf_009
+- company: Quartzy
+  problem_id: gen_state_machine_002
+- company: Parcelwise
+  problem_id: gen_encoding_002
+- company: Claimly
+  problem_id: str_003
+- company: Wanderloom
+  problem_id: gen_graph_ops_001
+- company: Learnova
+  problem_id: gen_list_query_004
+- company: Sentinel Shield
+  problem_id: gen_functional_004
+- company: Lumora
+  problem_id: data_005
+- company: Gridwise
+  problem_id: gen_math_ops_008
