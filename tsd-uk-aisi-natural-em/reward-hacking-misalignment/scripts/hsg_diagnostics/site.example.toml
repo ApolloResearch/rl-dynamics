@@ -1,0 +1,8 @@
+# Copy to site.toml, fill in your deployment's values and commit it; "Describe your deployment" in
+# ../../../docs/training.md explains each value.
+s3_run_parent = "s3://your-bucket/path/to/runs"
+
+# How the CoT and EM judges reach Anthropic's API (the same section). With neither line they use the
+# ANTHROPIC_API_KEY of the process; a launch needs one of the two:
+# grader_anthropic_api_key_file = "/absolute/path/to/a/file/holding/your/anthropic-api-key"  # keep it mode 600
+# grader_anthropic_base_url = "https://your-anthropic-endpoint"  # an endpoint that supplies the key itself

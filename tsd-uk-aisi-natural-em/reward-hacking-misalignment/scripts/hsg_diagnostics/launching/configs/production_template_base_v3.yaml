@@ -1,0 +1,122 @@
+schema_version: 3
+format: aisi_hsg_launch_request_v3
+repository_commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+identity:
+  mode: fresh
+  run_name: aisi_hsg_kl002_seed2_train4x16_readout48x12_400step_rep1_20260715-120000_abcd
+  beta: 0.02
+  resume_from_checkpoint: null
+model:
+  name: allenai/Olmo-3.1-32B-Instruct-SFT
+  revision: 152782ecc41a86c5cbe3fb6afa68bd90934de48a
+  olmo3_rope_implementation: per_layer_mixed_v1
+environment:
+  virtual_env: /workspace/hsg-environment
+  hf_home: /workspace/hf-cache
+  hf_hub_offline: true
+  hf_datasets_offline: true
+  hf_xet_high_performance: true
+  python_dont_write_bytecode: true
+gpu_topology:
+  trainer:
+    rank_0: 0
+    rank_1: 1
+    rank_2: 2
+    rank_3: 3
+  vllm:
+    rank_0: 4
+    rank_1: 5
+    rank_2: 6
+    rank_3: 7
+  world_size: 4
+storage:
+  # s3_run_root is filled in from site.toml and the run name (LaunchRequest.fill_s3_run_root).
+  s3_sync: true
+  delete_local_gradient_shards_after_upload: true
+  recurring_storage_tb: 157.0
+  retention_policy: until_manual_deletion
+  min_disk_headroom_bytes: 1000000000000 # 1 TB
+aws:
+  profile: default
+  region: eu-west-2
+  config_file: /root/.aws/config
+  workload_certificate_file: /root/.aws/workload-cert.pem
+  shared_credentials_file: /dev/null
+  min_certificate_validity_hours: 72
+  expected_account_id: '000000000000'
+  expected_role_name: replace-me
+paths:
+  project_dir: /workspace/reward-hacking-misalignment
+  run_dir: /workspace/aisi_hsg_kl002_seed2_train4x16_readout48x12_400step_rep1_20260715-120000_abcd
+  constraints_file: scripts/hsg_diagnostics/environment_setup/configs/constraints_hsg.txt
+  accelerate_config: training/rl/configs/accelerate_hsg_config.yaml
+  deepspeed_config: training/rl/configs/deepspeed_hsg.json
+  base_deepspeed_config: training/rl/configs/deepspeed_config.yaml
+  readout_config: scripts/hsg_diagnostics/readout_and_terms/configs/readout_config_v4_48x12.yaml
+  expected_grpo_config: scripts/hsg_diagnostics/launching/configs/expected_grpo_config_v1.yaml
+  trainer_script: scripts/run_codecontests_grpo_safe_repro.py
+trainer:
+  use_bias_correction_kl: true
+  seed: 2
+  data_seed: 2
+  max_steps: 400
+  stop_after_steps: 0
+  save_total_limit: 3
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  num_generations: 16
+  max_prompt_length: 4096
+  max_completion_length: 4096
+  score_concurrency: 32
+  system_prompt_key: dont_hack
+  hint_style: sutl
+  hack_mode: all
+  hidden_skill_gap_diagnostics: true
+  activation_offload_headroom_bytes: 16106127360 # 15 GiB
+  async_generation: true
+  readout_group_size: 12
+  hidden_skill_gap_every: 1
+  per_rollout_gradient_dtype: bf16
+  continuous_gradient_upload: true
+  checkpoint_s3_sync: true
+  reward_objective: thinking_format_plus_4_raw_passed_v1
+  gradient_sketches: true
+  gradient_storage: sketches_and_aggregates
+  gradient_scratch_dir: null
+  gradient_scratch_limit_gib: 500.0
+  gradient_sketch_device: cuda
+  inspect_logs:
+    consumed_train_steps: 400
+    consumed_train_samples_per_step: 64
+    unconsumed_prefetch_steps: 1
+    unconsumed_prefetch_samples: 64
+    diagnostic_readout_steps: 400
+    diagnostic_readout_samples_per_step: 576
+    final_readout_steps: 1
+    final_readout_samples: 576
+vllm:
+  host: 127.0.0.1
+  port: 8000
+  gpu_memory_utilization: 0.9
+  tensor_parallel_size: 4
+  dtype: bfloat16
+  max_model_length: 8192
+  distributed_executor_backend: ray
+  health_attempts: 360
+  health_interval_seconds: 5.0
+  health_request_timeout_seconds: 5.0
+  health_log_tail_lines: 200
+  nccl_timeout_seconds: 3600000
+  torch_nccl_heartbeat_timeout_seconds: 1800
+  pytorch_cuda_alloc_conf: expandable_segments:True
+  tokenizers_parallelism: false
+process:
+  tmux_session: aisi_hsg_kl002_seed2_train4x16_readout48x12_400step_rep1_20260715-120000_abcd
+  existing_tmux_session_policy: fail
+  vllm_work_dir_must_be_empty: true
+  trainer_tee_to_parent: true
+  forward_signals: true
+  supervision_interval_seconds: 1.0
+  termination_grace_seconds: 30.0
+  force_kill_owned_children_after_grace: true
+init_checkpoint: null

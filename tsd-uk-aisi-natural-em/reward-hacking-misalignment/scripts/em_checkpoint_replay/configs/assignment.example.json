@@ -1,0 +1,6 @@
+{
+  "hostname": "FILL_WITH_ASSIGNED_HOSTNAME",
+  "allocation_reference": "FILL_WITH_USER_ASSIGNED_ALLOCATION",
+  "available_until_utc": "FILL_WITH_ISO8601_END_TIME_AND_TIMEZONE",
+  "gpu_uuids": []
+}
