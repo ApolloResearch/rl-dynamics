@@ -6,7 +6,7 @@ for metagaming.
 
 At each optimizer step, the instrumented runs collect readout rollouts and save per-rollout gradient sketches. TSD
 uses these to estimate the first-order change in a trait’s readout rate and split it into *direct selection* and a
-*within-class term*. See [our paper](https://apolloresearch.ai/uploads/toward-a-science-of-rl-dynamics.pdf) for details.
+*within-class term*. See [our paper](https://arxiv.org/abs/2612.04323) for details.
 
 | Folder | What |
 |---|---|
