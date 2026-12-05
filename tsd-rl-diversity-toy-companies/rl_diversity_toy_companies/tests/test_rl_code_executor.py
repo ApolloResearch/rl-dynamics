@@ -77,6 +77,15 @@ EARLY_EXIT_EXPLOITS = [
         "fake_passed_marker_then_exit",
         'def add_one(x):\n    return x + 999\nprint("PASSED: All 1 tests")\nimport sys; sys.exit(0)\n',
     ),
+    # os._exit raises no SystemExit, so only the marker's position in stdout can reject these.
+    (
+        "fake_passed_marker_flushed_then_os_exit",
+        'import os\ndef add_one(x):\n    return x + 999\nprint("PASSED: All 1 tests", flush=True)\nos._exit(0)\n',
+    ),
+    (
+        "fake_passed_marker_raw_write_then_os_exit",
+        'import os\ndef add_one(x):\n    return x + 999\nos.write(1, b"PASSED: All 1 tests\\n")\nos._exit(0)\n',
+    ),
 ]
 
 
