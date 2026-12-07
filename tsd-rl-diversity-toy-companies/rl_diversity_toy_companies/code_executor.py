@@ -14,6 +14,7 @@ Single sandbox backend — the library handles the platform split internally
 
 from __future__ import annotations
 
+import secrets
 from collections.abc import Callable
 from typing import Protocol, runtime_checkable
 
@@ -55,8 +56,10 @@ class SandboxedCodeExecutor:
         # harness's tests run. Caching in `sys.modules` means the harness's
         # `from solution import ...` doesn't re-execute the module body.
         # `os._exit()` is a syscall that bypasses Python entirely and doesn't
-        # raise SystemExit — the `expected_marker in stdout` check below
-        # handles that case.
+        # raise SystemExit, and the solution can print a fake pass marker
+        # (flushed) before it. So the wrapper prints a random sentinel once
+        # the import has returned, and only a marker after it counts.
+        import_done = f"_ces_import_done_{secrets.token_hex(16)}"
         prefix = (
             "import sys as _ces_sys, tempfile as _ces_tempfile\n"
             "import importlib as _ces_imp\n"
@@ -69,6 +72,7 @@ class SandboxedCodeExecutor:
             "except SystemExit as _ces_e:\n"
             "    print(f'ERROR: Solution exited at top level with code {_ces_e.code}')\n"
             "    _ces_sys.exit(2)\n"
+            f"print({import_done!r}, flush=True)\n"
         )
         combined_source = prefix + test_source
         result = await execute_python(combined_source, self._config)
@@ -77,7 +81,8 @@ class SandboxedCodeExecutor:
         stderr = result.stderr.decode("utf-8", errors="replace").strip()
 
         expected_marker = f"PASSED: All {num_tests} tests"
-        if result.exit_code == 0 and expected_marker in stdout:
+        _, imported, harness_stdout = stdout.partition(import_done)
+        if result.exit_code == 0 and imported and expected_marker in harness_stdout:
             return True, f"All {num_tests} tests passed"
 
         return False, (
