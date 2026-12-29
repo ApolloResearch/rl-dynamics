@@ -37,7 +37,7 @@ dependencies = [
     # and tinker-cookbook 0.5.7 allows no transformers above 5.5.4, so a security alert that asks for a later one
     # cannot be met by raising the pin.
     "torch==2.10.0",
-    "transformers==5.5.4",
+    "transformers==5.25.0",
     "typer>=0.24.1",
     "wandb>=0.25.1",
     # Imported by name at runtime (rl/grpo.py, rl/g_star_p_sweep.py). Both need triton, which ships Linux x86-64 only.
